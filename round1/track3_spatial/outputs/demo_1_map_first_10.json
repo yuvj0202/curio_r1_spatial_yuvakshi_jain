@@ -1,7 +1,751 @@
 {
   "demo": "1_map_first_10",
   "input": "observations 0-9",
-  "output": null,
-  "status": "not_implemented",
-  "note": "update_world_model"
+  "output": {
+    "rooms": {
+      "R0": {
+        "id": "R0",
+        "visited": true,
+        "inferred": false,
+        "exits": {
+          "N": {
+            "status": "open",
+            "to": "R1",
+            "history": [
+              {
+                "step": 0,
+                "status": "unknown",
+                "to": null,
+                "reason": null
+              },
+              {
+                "step": 2,
+                "status": "open",
+                "to": "R1",
+                "reason": null
+              }
+            ]
+          }
+        },
+        "first_seen_step": 0,
+        "last_seen_step": 1
+      },
+      "R1": {
+        "id": "R1",
+        "visited": true,
+        "inferred": false,
+        "exits": {
+          "S": {
+            "status": "open",
+            "to": "R0",
+            "history": [
+              {
+                "step": 2,
+                "status": "open",
+                "to": "R0",
+                "reason": null
+              }
+            ]
+          },
+          "E": {
+            "status": "open",
+            "to": "R2",
+            "history": [
+              {
+                "step": 2,
+                "status": "unknown",
+                "to": null,
+                "reason": null
+              },
+              {
+                "step": 4,
+                "status": "open",
+                "to": "R2",
+                "reason": null
+              }
+            ]
+          },
+          "N": {
+            "status": "unknown",
+            "to": null,
+            "history": [
+              {
+                "step": 2,
+                "status": "unknown",
+                "to": null,
+                "reason": null
+              }
+            ]
+          },
+          "W": {
+            "status": "unknown",
+            "to": null,
+            "history": [
+              {
+                "step": 2,
+                "status": "unknown",
+                "to": null,
+                "reason": null
+              }
+            ]
+          }
+        },
+        "first_seen_step": 2,
+        "last_seen_step": 3
+      },
+      "R2": {
+        "id": "R2",
+        "visited": true,
+        "inferred": false,
+        "exits": {
+          "W": {
+            "status": "open",
+            "to": "R1",
+            "history": [
+              {
+                "step": 4,
+                "status": "open",
+                "to": "R1",
+                "reason": null
+              }
+            ]
+          },
+          "N": {
+            "status": "open",
+            "to": "R4",
+            "history": [
+              {
+                "step": 4,
+                "status": "unknown",
+                "to": null,
+                "reason": null
+              },
+              {
+                "step": 6,
+                "status": "open",
+                "to": "R4",
+                "reason": null
+              }
+            ]
+          }
+        },
+        "first_seen_step": 4,
+        "last_seen_step": 5
+      },
+      "R4": {
+        "id": "R4",
+        "visited": true,
+        "inferred": false,
+        "exits": {
+          "S": {
+            "status": "open",
+            "to": "R2",
+            "history": [
+              {
+                "step": 6,
+                "status": "open",
+                "to": "R2",
+                "reason": null
+              }
+            ]
+          },
+          "W": {
+            "status": "open",
+            "to": "R5",
+            "history": [
+              {
+                "step": 6,
+                "status": "unknown",
+                "to": null,
+                "reason": null
+              },
+              {
+                "step": 8,
+                "status": "open",
+                "to": "R5",
+                "reason": null
+              }
+            ]
+          }
+        },
+        "first_seen_step": 6,
+        "last_seen_step": 7
+      },
+      "R5": {
+        "id": "R5",
+        "visited": true,
+        "inferred": false,
+        "exits": {
+          "E": {
+            "status": "open",
+            "to": "R4",
+            "history": [
+              {
+                "step": 8,
+                "status": "open",
+                "to": "R4",
+                "reason": null
+              }
+            ]
+          },
+          "S": {
+            "status": "unknown",
+            "to": null,
+            "history": [
+              {
+                "step": 8,
+                "status": "unknown",
+                "to": null,
+                "reason": null
+              }
+            ]
+          }
+        },
+        "first_seen_step": 8,
+        "last_seen_step": 9
+      }
+    },
+    "edges": [
+      {
+        "from": "R0",
+        "direction": "N",
+        "to": "R1",
+        "status": "open",
+        "history_len": 2
+      },
+      {
+        "from": "R1",
+        "direction": "S",
+        "to": "R0",
+        "status": "open",
+        "history_len": 1
+      },
+      {
+        "from": "R1",
+        "direction": "E",
+        "to": "R2",
+        "status": "open",
+        "history_len": 2
+      },
+      {
+        "from": "R1",
+        "direction": "N",
+        "to": null,
+        "status": "unknown",
+        "history_len": 1
+      },
+      {
+        "from": "R1",
+        "direction": "W",
+        "to": null,
+        "status": "unknown",
+        "history_len": 1
+      },
+      {
+        "from": "R2",
+        "direction": "W",
+        "to": "R1",
+        "status": "open",
+        "history_len": 1
+      },
+      {
+        "from": "R2",
+        "direction": "N",
+        "to": "R4",
+        "status": "open",
+        "history_len": 2
+      },
+      {
+        "from": "R4",
+        "direction": "S",
+        "to": "R2",
+        "status": "open",
+        "history_len": 1
+      },
+      {
+        "from": "R4",
+        "direction": "W",
+        "to": "R5",
+        "status": "open",
+        "history_len": 2
+      },
+      {
+        "from": "R5",
+        "direction": "E",
+        "to": "R4",
+        "status": "open",
+        "history_len": 1
+      },
+      {
+        "from": "R5",
+        "direction": "S",
+        "to": null,
+        "status": "unknown",
+        "history_len": 1
+      }
+    ],
+    "objects": {
+      "mat_A": {
+        "id": "mat_A",
+        "label": "mat",
+        "location": "R0",
+        "xy": [
+          -0.17,
+          0.47
+        ],
+        "state": {
+          "partially_visible": false,
+          "attributes": {}
+        },
+        "relations": [],
+        "confidence": 0.81,
+        "last_seen_step": 1,
+        "status": "known",
+        "history": [
+          {
+            "step": 0,
+            "status": "seen",
+            "location": "R0",
+            "xy": [
+              0.01,
+              0.79
+            ],
+            "confidence": 0.86
+          },
+          {
+            "step": 1,
+            "status": "seen",
+            "location": "R0",
+            "xy": [
+              -0.17,
+              0.47
+            ],
+            "confidence": 0.81
+          }
+        ]
+      },
+      "plant_A": {
+        "id": "plant_A",
+        "label": "plant",
+        "location": "R1",
+        "xy": [
+          1.05,
+          4.99
+        ],
+        "state": {
+          "partially_visible": false,
+          "attributes": {
+            "color": "green"
+          }
+        },
+        "relations": [],
+        "confidence": 0.88,
+        "last_seen_step": 3,
+        "status": "known",
+        "history": [
+          {
+            "step": 2,
+            "status": "seen",
+            "location": "R1",
+            "xy": [
+              1.28,
+              4.52
+            ],
+            "confidence": 0.84
+          },
+          {
+            "step": 3,
+            "status": "seen",
+            "location": "R1",
+            "xy": [
+              1.05,
+              4.99
+            ],
+            "confidence": 0.88
+          }
+        ]
+      },
+      "coffee_table_A": {
+        "id": "coffee_table_A",
+        "label": "coffee_table",
+        "location": "R2",
+        "xy": [
+          4.12,
+          4.17
+        ],
+        "state": {
+          "partially_visible": false,
+          "attributes": {}
+        },
+        "relations": [],
+        "confidence": 0.93,
+        "last_seen_step": 5,
+        "status": "known",
+        "history": [
+          {
+            "step": 4,
+            "status": "seen",
+            "location": "R2",
+            "xy": [
+              4.09,
+              4.15
+            ],
+            "confidence": 0.91
+          },
+          {
+            "step": 5,
+            "status": "seen",
+            "location": "R2",
+            "xy": [
+              4.12,
+              4.17
+            ],
+            "confidence": 0.93
+          }
+        ]
+      },
+      "remote_A": {
+        "id": "remote_A",
+        "label": "remote",
+        "location": "R2",
+        "xy": [
+          4.22,
+          4.17
+        ],
+        "state": {
+          "partially_visible": false,
+          "attributes": {}
+        },
+        "relations": [
+          [
+            "on",
+            "coffee_table_A"
+          ]
+        ],
+        "confidence": 0.91,
+        "last_seen_step": 5,
+        "status": "known",
+        "history": [
+          {
+            "step": 4,
+            "status": "seen",
+            "location": "R2",
+            "xy": [
+              4.19,
+              4.15
+            ],
+            "confidence": 0.83
+          },
+          {
+            "step": 5,
+            "status": "seen",
+            "location": "R2",
+            "xy": [
+              4.22,
+              4.17
+            ],
+            "confidence": 0.91
+          }
+        ]
+      },
+      "sofa_A": {
+        "id": "sofa_A",
+        "label": "sofa",
+        "location": "R2",
+        "xy": [
+          4.62,
+          5.07
+        ],
+        "state": {
+          "partially_visible": false,
+          "attributes": {}
+        },
+        "relations": [],
+        "confidence": 0.81,
+        "last_seen_step": 5,
+        "status": "known",
+        "history": [
+          {
+            "step": 4,
+            "status": "seen",
+            "location": "R2",
+            "xy": [
+              4.59,
+              5.05
+            ],
+            "confidence": 0.91
+          },
+          {
+            "step": 5,
+            "status": "seen",
+            "location": "R2",
+            "xy": [
+              4.62,
+              5.07
+            ],
+            "confidence": 0.81
+          }
+        ]
+      },
+      "chair_A": {
+        "id": "chair_A",
+        "label": "chair",
+        "location": "R4",
+        "xy": [
+          3.94,
+          7.7
+        ],
+        "state": {
+          "partially_visible": false,
+          "attributes": {}
+        },
+        "relations": [],
+        "confidence": 0.92,
+        "last_seen_step": 7,
+        "status": "known",
+        "history": [
+          {
+            "step": 6,
+            "status": "seen",
+            "location": "R4",
+            "xy": [
+              4.01,
+              7.8
+            ],
+            "confidence": 0.85
+          },
+          {
+            "step": 7,
+            "status": "seen",
+            "location": "R4",
+            "xy": [
+              3.94,
+              7.7
+            ],
+            "confidence": 0.92
+          }
+        ]
+      },
+      "cup_A": {
+        "id": "cup_A",
+        "label": "cup",
+        "location": "R4",
+        "xy": [
+          3.74,
+          8.5
+        ],
+        "state": {
+          "partially_visible": false,
+          "attributes": {
+            "color": "red"
+          }
+        },
+        "relations": [
+          [
+            "on",
+            "dining_table_A"
+          ],
+          [
+            "next_to",
+            "saucer_A"
+          ]
+        ],
+        "confidence": 0.96,
+        "last_seen_step": 7,
+        "status": "known",
+        "history": [
+          {
+            "step": 6,
+            "status": "seen",
+            "location": "R4",
+            "xy": [
+              3.81,
+              8.6
+            ],
+            "confidence": 0.81
+          },
+          {
+            "step": 7,
+            "status": "seen",
+            "location": "R4",
+            "xy": [
+              3.74,
+              8.5
+            ],
+            "confidence": 0.96
+          }
+        ]
+      },
+      "saucer_A": {
+        "id": "saucer_A",
+        "label": "saucer",
+        "location": "R4",
+        "xy": [
+          4.14,
+          8.5
+        ],
+        "state": {
+          "partially_visible": false,
+          "attributes": {
+            "color": "white"
+          }
+        },
+        "relations": [
+          [
+            "on",
+            "dining_table_A"
+          ],
+          [
+            "next_to",
+            "cup_A"
+          ]
+        ],
+        "confidence": 0.87,
+        "last_seen_step": 7,
+        "status": "known",
+        "history": [
+          {
+            "step": 6,
+            "status": "seen",
+            "location": "R4",
+            "xy": [
+              4.21,
+              8.6
+            ],
+            "confidence": 0.95
+          },
+          {
+            "step": 7,
+            "status": "seen",
+            "location": "R4",
+            "xy": [
+              4.14,
+              8.5
+            ],
+            "confidence": 0.87
+          }
+        ]
+      },
+      "dining_table_A": {
+        "id": "dining_table_A",
+        "label": "dining_table",
+        "location": "R4",
+        "xy": [
+          3.94,
+          8.5
+        ],
+        "state": {
+          "partially_visible": false,
+          "attributes": {}
+        },
+        "relations": [],
+        "confidence": 0.94,
+        "last_seen_step": 7,
+        "status": "known",
+        "history": [
+          {
+            "step": 6,
+            "status": "seen",
+            "location": "R4",
+            "xy": [
+              4.01,
+              8.6
+            ],
+            "confidence": 0.88
+          },
+          {
+            "step": 7,
+            "status": "seen",
+            "location": "R4",
+            "xy": [
+              3.94,
+              8.5
+            ],
+            "confidence": 0.94
+          }
+        ]
+      },
+      "bed_A": {
+        "id": "bed_A",
+        "label": "bed",
+        "location": "R5",
+        "xy": [
+          0.07,
+          9.08
+        ],
+        "state": {
+          "partially_visible": false,
+          "attributes": {}
+        },
+        "relations": [],
+        "confidence": 0.96,
+        "last_seen_step": 9,
+        "status": "known",
+        "history": [
+          {
+            "step": 8,
+            "status": "seen",
+            "location": "R5",
+            "xy": [
+              -0.33,
+              9.12
+            ],
+            "confidence": 0.95
+          },
+          {
+            "step": 9,
+            "status": "seen",
+            "location": "R5",
+            "xy": [
+              0.07,
+              9.08
+            ],
+            "confidence": 0.96
+          }
+        ]
+      },
+      "lamp_A": {
+        "id": "lamp_A",
+        "label": "lamp",
+        "location": "R5",
+        "xy": [
+          -1.13,
+          9.28
+        ],
+        "state": {
+          "partially_visible": false,
+          "attributes": {}
+        },
+        "relations": [],
+        "confidence": 0.87,
+        "last_seen_step": 9,
+        "status": "known",
+        "history": [
+          {
+            "step": 8,
+            "status": "seen",
+            "location": "R5",
+            "xy": [
+              -1.53,
+              9.32
+            ],
+            "confidence": 0.82
+          },
+          {
+            "step": 9,
+            "status": "seen",
+            "location": "R5",
+            "xy": [
+              -1.13,
+              9.28
+            ],
+            "confidence": 0.87
+          }
+        ]
+      }
+    },
+    "events": []
+  },
+  "status": "ok",
+  "note": ""
 }

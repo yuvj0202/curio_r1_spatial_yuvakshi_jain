@@ -1,7 +1,33 @@
 {
   "demo": "6_queries",
   "input": "end of sequence",
-  "output": null,
-  "status": "not_implemented",
+  "output": {
+    "reachable_from_R0": [
+      "R0",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "route_R0_to_R4": [
+      "R0",
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "red_cup_last_seen": {
+      "id": "cup_B",
+      "location": "R3",
+      "xy": [
+        -3.93,
+        4.87
+      ],
+      "last_seen_step": 19,
+      "status": "known",
+      "confidence": 0.97
+    }
+  },
+  "status": "ok",
   "note": ""
 }

@@ -1,7 +1,26 @@
 {
   "demo": "1b_unverified_after_10",
   "input": "after observations 0-9",
-  "output": null,
-  "status": "not_implemented",
+  "output": [
+    {
+      "room": "R1",
+      "direction": "N",
+      "status": "unknown",
+      "to": null
+    },
+    {
+      "room": "R1",
+      "direction": "W",
+      "status": "unknown",
+      "to": null
+    },
+    {
+      "room": "R5",
+      "direction": "S",
+      "status": "unknown",
+      "to": null
+    }
+  ],
+  "status": "ok",
   "note": ""
 }

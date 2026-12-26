@@ -1,7 +1,18 @@
 {
   "demo": "2_relation",
   "input": "cup vs saucer, after obs 0-9",
-  "output": [],
+  "output": [
+    {
+      "from": "cup_A",
+      "relation": "next_to",
+      "to": "saucer_A"
+    },
+    {
+      "from": "saucer_A",
+      "relation": "next_to",
+      "to": "cup_A"
+    }
+  ],
   "status": "ok",
   "note": ""
 }

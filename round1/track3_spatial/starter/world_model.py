@@ -309,11 +309,18 @@ class WorldModel:
         }
 
     def relation_between(self, obj_a, obj_b):
+        def matches(oid, query):
+            if oid == query:
+                return True
+            obj = self.objects.get(oid)
+            return bool(obj and obj.get("label") == query)
+
         return [
             {"from": oid, "relation": rt, "to": tid}
             for oid, o in self.objects.items()
             for rt, tid in (o.get("relations") or [])
-            if {oid, tid} == {obj_a, obj_b}
+            if (matches(oid, obj_a) and matches(tid, obj_b))
+            or (matches(oid, obj_b) and matches(tid, obj_a))
         ]
 
     def connection_between(self, room_a, room_b):

@@ -1,0 +1,7 @@
+{
+  "demo": "4_new_room",
+  "input": "before/after obs 10-11",
+  "output": null,
+  "status": "not_implemented",
+  "note": "update_world_model"
+}

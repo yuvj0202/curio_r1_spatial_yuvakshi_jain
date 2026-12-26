@@ -1,0 +1,7 @@
+{
+  "demo": "5_contradiction",
+  "input": "all observations: show old and new beliefs",
+  "output": null,
+  "status": "not_implemented",
+  "note": "update_world_model"
+}

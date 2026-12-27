@@ -28,3 +28,9 @@ cd round1\\track3\_spatial
 
 python starter\\run\_demos.py
 
+
+
+\## Screen recording
+
+Link (about 5-10 minutes, fast-forwarded or highlighted, briefly narrated): https://drive.google.com/file/d/1EXbRUibmCt8lCkmBnNM0pR4fJU357Jw8/view?usp=sharing
+

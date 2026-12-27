@@ -1,3 +1,4 @@
+- [x] `README.md` with run commands and a link to your screen recording: https://drive.google.com/file/d/1EXbRUibmCt8lCkmBnNM0pR4fJU357Jw8/view?usp=sharing
 # Curio recruitment kit
 
 Everything you need for Round 1. Needs Python 3.10+ and Pillow only. The tasks PDF has the full brief.
@@ -50,3 +51,5 @@ obs = [json.loads(l) for l in open("round1/track3_spatial/observations.jsonl")]
 print(obs[0]["location_id"], obs[0]["pose"], [d["label"] for d in obs[0]["detections"]])
 ```
 Things change during the sequence. Notice them.
+
+

@@ -1,6 +1,21 @@
 ﻿# Decisions
 
-## Track 3 (Spatial) - Notes
-- **`relation_between` label fallback (`4e1fb7c`):** Added label-or-ID matching so `run_demos.py`'s `relation_between("cup", "saucer")` returns both `next_to` directions (`cup_A`, `saucer_A`) after observations 0-9 while preserving minted-ID precision.
-- **Contradiction & reachability (`demo_5_contradiction.json`, `demo_6_queries.json`):** `R5 -> E` transitions from `open` to `blocked` while preserving history; `R0`-`R5` stay reachable and `route_R0_to_R4` is `["R0", "R1", "R2", "R4"]`.
-- **`color_matching` ablation:** Across all 23 observations in `observations.jsonl`, `color_matching=True` and `color_matching=False` yield the same split (`cup_A` missing in `R4` at step 7, `cup_B` known in `R3` at step 19, `last_seen("cup", color="red")` -> `cup_B`), showing the split is spatial/room-driven rather than color-driven.
+## How to resolve object references in `relation_between`
+- Chose: label-or-ID fallback matching raw category labels (such as `"cup"` or `"saucer"`) against minted persistent IDs (such as `"cup_A"` or `"saucer_A"`).
+- Why: `run_demos.py` queries raw category labels in `demo_2_relation.json`, so direct ID-only lookup left relation outputs empty.
+- Considered and rejected: changing the demo query strings in `run_demos.py`, because the starter harness defines the expected interface contract.
+
+## How to key persistent object identities across rooms
+- Chose: room-and-spatial-driven ID minting with a documented `color_matching` ablation.
+- Why: an ablation across `observations.jsonl` comparing `color_matching=True` vs. `color_matching=False` produced identical object splits (`cup_A` missing in `R4`, `cup_B` in `R3`), indicating separation is governed by room/spatial context rather than color alone.
+- Considered and rejected: relying on per-room detector IDs (`d0`, `d1`, ...), because `CurioEnv` re-indexes them per location and occluded items lack attributes until inspected.
+
+## How to track doorway and room connectivity
+- Chose: a room graph with doorway history (`open`, `blocked`, `unknown`) and explicit contradiction records (`R5 -> E`).
+- Why: dynamic layout events can move objects or change door state after first visit, so prior states must remain auditable instead of silently overwritten.
+- Considered and rejected: treating `pose` coordinates as exact identity keys, because Gaussian `odometry_noise` makes room topology more reliable.
+
+## Whether to crop bounding boxes in `curio_env/render.py`
+- Chose: clamp and crop `[x, y, w, h]` in `crop_evidence()` with a full-frame fallback when `bbox` is missing or degenerate.
+- Why: the starter helper saved the full `720x360` panorama regardless of `bbox`; smoke testing confirmed exact cropping (`(12, 12)` on a sample cup).
+- Considered and rejected: mutating `CurioEnv._detections()` to fabricate boxes inside the simulator core, keeping the starter simulator changes minimal.

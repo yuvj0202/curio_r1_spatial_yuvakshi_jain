@@ -86,5 +86,23 @@ def render_view(room, detections, out_path, rng_seed=0):
 
 def crop_evidence(src, bbox, dst):
     img = Image.open(src)
-    img.save(dst)
-    return dst
+    dst_path = Path(dst)
+    dst_path.parent.mkdir(parents=True, exist_ok=True)
+
+    if not bbox or len(bbox) != 4:
+        img.save(dst_path)
+        return dst_path
+
+    x, y, w, h = bbox
+    img_w, img_h = img.size
+    left = max(0, int(x))
+    top = max(0, int(y))
+    right = min(img_w, int(x + w))
+    bottom = min(img_h, int(y + h))
+
+    if right <= left or bottom <= top:
+        img.save(dst_path)
+        return dst_path
+
+    img.crop((left, top, right, bottom)).save(dst_path)
+    return dst_path
